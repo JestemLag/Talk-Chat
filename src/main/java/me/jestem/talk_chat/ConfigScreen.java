@@ -39,42 +39,42 @@ public class ConfigScreen extends Screen {
         StringWidget sndLabelWidget = new StringWidget(this.width/2-170, 90, 150, 10, Component.translatable("text.talk_chat.type_sound"), this.font);
         EditBox sndInputWidget = new EditBox(this.font, this.width/2-170, 100, 150, 20, Component.translatable("input.talk_chat.type_sound"));
         sndInputWidget.setMaxLength(2137);
-        sndInputWidget.setValue(Config.config.sound);
+        sndInputWidget.setValue(Config.config.type.sound);
 
         // TYPING DELAY
         StringWidget delayLabelWidget = new StringWidget(this.width/2-170, 130, 150, 10, Component.translatable("text.talk_chat.type_delay"), this.font);
         EditBox delayInputWidget = new EditBox(this.font, this.width/2-170, 140, 150, 20, Component.translatable("input.talk_chat.type_delay"));
         delayInputWidget.setMaxLength(6);
-        delayInputWidget.setValue(String.valueOf(Config.config.delay));
+        delayInputWidget.setValue(String.valueOf(Config.config.type.delay));
 
 
         // DELETING
         StringWidget delLabelWidget = new StringWidget(this.width/2+20, 90, 150, 10, Component.translatable("text.talk_chat.delete_sound"), this.font);
         EditBox delInputWidget = new EditBox(this.font, this.width/2+20, 100, 150, 20, Component.translatable("input.talk_chat.delete_sound"));
         delInputWidget.setMaxLength(2137);
-        delInputWidget.setValue(Config.config.sound_del);
+        delInputWidget.setValue(Config.config.delete.sound);
 
         // DELETING DELAY
         StringWidget delDelayLabelWidget = new StringWidget(this.width/2+20, 130, 150, 10, Component.translatable("text.talk_chat.delete_delay"), this.font);
         EditBox delDelayInputWidget = new EditBox(this.font, this.width/2+20, 140, 150, 20, Component.translatable("input.talk_chat.delete_delay"));
         delayInputWidget.setMaxLength(6);
-        delDelayInputWidget.setValue(String.valueOf(Config.config.delay_del));
+        delDelayInputWidget.setValue(String.valueOf(Config.config.delete.delay));
 
 
         Button saveButtonWidget = Button.builder(Component.translatable("structure_block.button.save"), (btn) -> {
             if(!sndInputWidget.getValue().isBlank()) {
-                Config.config.sound = sndInputWidget.getValue();
-                Config.config.sound_del = delInputWidget.getValue();
+                Config.config.type.sound = sndInputWidget.getValue();
+                Config.config.delete.sound = delInputWidget.getValue();
                 if(Integer.parseInt(delayInputWidget.getValue()) < 0) {
-                    Config.config.delay = 0;
+                    Config.config.type.delay = 0;
                 } else {
-                    Config.config.delay = Integer.parseInt(delayInputWidget.getValue());
+                    Config.config.type.delay = Integer.parseInt(delayInputWidget.getValue());
                 }
 
                 if(Integer.parseInt(delDelayInputWidget.getValue()) < 0) {
-                    Config.config.delay_del = 0;
+                    Config.config.delete.delay = 0;
                 } else {
-                    Config.config.delay_del = Integer.parseInt(delDelayInputWidget.getValue());
+                    Config.config.delete.delay = Integer.parseInt(delDelayInputWidget.getValue());
                 }
             }
             try {

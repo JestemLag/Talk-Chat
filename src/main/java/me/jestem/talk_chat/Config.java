@@ -2,7 +2,9 @@ package me.jestem.talk_chat;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -12,11 +14,21 @@ import java.io.*;
 import java.nio.file.Path;
 
 public class Config {
+    public static class SoundSettings {
+        public String sound;
+        public int delay;
+
+        public SoundSettings() {}
+
+        public SoundSettings(String sound, int delay) {
+            this.sound = sound;
+            this.delay = delay;
+        }
+    }
+
     public boolean enabled = true;
-    public String sound = "minecraft:block.note_block.hat";
-    public String sound_del = "minecraft:entity.player.hurt";
-    public int delay = 100;
-    public int delay_del = 100;
+    public SoundSettings type = new SoundSettings("minecraft:block.note_block.hat", 100);
+    public SoundSettings delete = new SoundSettings("minecraft:entity.player.hurt", 100);
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("talkchat.json");
@@ -25,7 +37,10 @@ public class Config {
     public static void save() {
         try (Writer writer = new FileWriter(CONFIG_PATH.toFile())) {
             GSON.toJson(config, writer);
-        } catch (IOException e) {
+        } catch (IOException | JsonParseException e) {
+            config = new Config();
+            save();
+            System.err.println("[TalkChat] An error occurred! Resetting config to default");
             e.printStackTrace();
         }
     }

@@ -25,8 +25,8 @@ public abstract class EditBoxSoundEffect {
         if(!(string.length() > prevLen) && !(string.length() < prevLen)) return;
 
         long now = System.currentTimeMillis();
-        int delay = string.length() > prevLen ? Config.config.delay : Config.config.delay_del;
-        String snd = string.length() > prevLen ? Config.config.sound : Config.config.sound_del;
+        int delay = string.length() > prevLen ? Config.config.type.delay : Config.config.delete.delay;
+        String snd = string.length() > prevLen ? Config.config.type.sound : Config.config.delete.sound;
         if(now-soundTime >= delay) {
             soundTime = now;
             Minecraft client = Minecraft.getInstance();
