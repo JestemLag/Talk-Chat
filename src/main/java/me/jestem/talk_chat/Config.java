@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.resources.sounds.Sound;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -53,16 +54,17 @@ public class Config {
         }
     }
 
-    public SoundEvent getSound(String string) {
+    public Holder<SoundEvent> getSound(String string) {
         try {
             Identifier id = Identifier.parse(string);
-            return BuiltInRegistries.SOUND_EVENT
+            SoundEvent sevent = BuiltInRegistries.SOUND_EVENT
                     .getOptional(id)
                     .orElseGet(() -> SoundEvent.createVariableRangeEvent(id));
+            return Holder.direct(sevent);
         } catch(Exception e) {
             System.err.println("[TalkChat] Failed to load sound " + string);
             e.printStackTrace();
-            return SoundEvents.NOTE_BLOCK_HAT.value();
+            return SoundEvents.NOTE_BLOCK_HAT;
         }
     }
 }
